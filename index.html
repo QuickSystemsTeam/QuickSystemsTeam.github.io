@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quick Systems</title>
-<meta name="claude:search" content="Quick Systems home page: Unreal Engine C++ plugins sold on Fab. A dark, purple-accented product showcase with a card for each plugin (QuickMotion, QuickCards, QuickBuilder, QuickSynth) linking to Fab and the docs, plus a Discord community section.">
+<meta name="claude:search" content="Quick Systems home page: Unreal Engine C++ plugins sold on Fab. A dark, purple-accented product showcase with a card for each plugin (QuickMotion, QuickCards, QuickBuilder, QuickSynth) linking to Fab and the docs, an About section with experience figures, and a Discord and socials community section.">
 <meta name="description" content="Unreal Engine plugins by Quick Systems: QuickMotion, QuickCards, QuickBuilder and QuickSynth. Free Lite versions, full docs, sold on Fab.">
 <meta property="og:title" content="Quick Systems · Unreal Engine plugins">
 <meta property="og:description" content="QuickMotion, QuickCards, QuickBuilder and QuickSynth for Unreal Engine. Free Lite versions, full docs, sold on Fab.">
@@ -22,8 +22,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 h1,h2,h3{font-family:Rajdhani,Inter,sans-serif;line-height:1.05;margin:0}
 a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:#161629}
-.btn.main{background:linear-gradient(135deg,var(--p1),var(--p2));border:0;color:#fff;box-shadow:0 6px 24px var(--glow)}
+.btn{--cut:10px;display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 20px;font:700 17px/1 Rajdhani,Inter,sans-serif;letter-spacing:.02em;text-decoration:none;color:var(--ink);background:#1d1b31;clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));transition:background .15s}
+.btn:hover{background:#2a2746}
+.btn.main{background:#8f2cf0;color:#fff}
+.btn.main:hover{background:#a24bff}
+.btn svg{width:18px;height:18px;fill:currentColor;flex:none}
 .btn:focus-visible,a:focus-visible{outline:2px solid var(--p1);outline-offset:3px}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
@@ -40,32 +43,62 @@ nav{display:flex;gap:22px;margin-left:auto;align-items:center}
 nav a{text-decoration:none;color:var(--dim);font-weight:500}
 nav a:hover{color:var(--ink)}
 .brand{white-space:nowrap}
+.dd{position:relative}
+.dd>a::after{content:"";display:inline-block;width:7px;height:7px;margin-left:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+.menu{display:none;position:absolute;top:100%;left:-14px;padding-top:12px;min-width:200px}
+.menu div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.menu a{display:block;padding:10px 12px;border-radius:8px;color:var(--ink)}
+.menu a:hover,.menu a:focus-visible{background:#1d1b31}
+.dd:hover .menu,.dd:focus-within .menu{display:block}
 @media(max-width:640px){nav .hide{display:none}nav .btn{padding:0 14px;font-size:15px}.brand{font-size:19px}}
 </style>
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="assets/favicon-64.png" alt="">Quick Systems</a>
-  <nav><a class="hide" href="#products">Plugins</a><a class="hide" href="#community">Community</a><a class="btn main" href="https://discord.gg/zav92JFRU">Join the Discord</a></nav>
+  <nav>
+    <div class="dd hide"><a href="#products">Products</a><div class="menu"><div><a href="#quickmotion">QuickMotion</a><a href="#quickcards">QuickCards</a><a href="#quickbuilder">QuickBuilder</a><a href="#quicksynth">QuickSynth</a></div></div></div>
+    <a class="hide" href="#reviews">Reviews</a><a class="hide" href="#about">About</a><a class="hide" href="#community">Community</a><a class="btn main" href="https://discord.gg/zav92JFRU">Join the Discord</a>
+  </nav>
 </div></header>
 
 <style>
 .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(60% 80% at 75% 50%,rgba(122,40,255,.22),transparent 70%),var(--bg)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:72px;padding-bottom:72px}
 .hero h1{font-size:clamp(40px,6vw,64px)}
-.hero p{color:var(--dim);font-size:18px;max-width:34em;margin:20px 0 28px}
+.hero p{color:var(--dim);font-size:18px;max-width:34em;margin:20px 0 0}
+.cta{margin-top:28px}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.logo{justify-self:center;width:min(440px,100%);aspect-ratio:1;border-radius:28px;background:url(assets/logo-512.png) center/cover;box-shadow:0 0 0 1px var(--line),0 30px 120px rgba(150,40,255,.35)}
+.show{position:relative}
+.slides{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#05080f;box-shadow:0 0 0 1px var(--line),0 30px 100px rgba(120,40,255,.28)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .6s;text-decoration:none;background:#05080f url(assets/logo-512.png) center/auto 70% no-repeat}
+.slide.on{opacity:1;z-index:1}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.slide span{position:absolute;left:0;right:0;bottom:0;padding:28px 18px 14px;font:700 24px Rajdhani,Inter,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(5,6,12,.85))}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:16px}
+.dots button{width:44px;height:44px;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.dots button::before{content:"";width:28px;height:5px;border-radius:3px;background:#2e2a4a}
+.dots button[aria-current=true]::before{background:#8f2cf0}
+.dots button:focus-visible{outline:2px solid var(--p1)}
 .circuit{position:absolute;inset:0;pointer-events:none;opacity:.35}
-@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}.logo{width:min(300px,80%);order:-1}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr;padding-top:48px}}
 </style>
 <section class="hero" id="top">
-  <svg class="circuit" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="none"><g fill="none" stroke="#3a2a66" stroke-width="1.2"><path d="M0 120h220l40 40h260"/><path d="M0 470h160l50-50h300"/><path d="M1200 90H960l-40 40H760"/><path d="M1200 520H1010l-30-30H820"/><path d="M600 0v70l30 30v60"/></g><g fill="#5b3aa8"><circle cx="520" cy="160" r="4"/><circle cx="510" cy="420" r="4"/><circle cx="760" cy="130" r="4"/><circle cx="820" cy="490" r="4"/><circle cx="630" cy="160" r="4"/></g></svg>
+  <svg class="circuit" aria-hidden="true" viewBox="0 0 1200 600" preserveAspectRatio="none"><g fill="none" stroke="#3a2a66" stroke-width="1.2"><path d="M1200 90H960l-40 40H760"/><path d="M1200 520H1010l-30-30H820"/></g><g fill="#5b3aa8"><circle cx="760" cy="130" r="4"/><circle cx="820" cy="490" r="4"/></g></svg>
   <div class="wrap">
     <div>
-      <h1>Unreal Engine plugins that save you the setup</h1>
-      <p>Quick Systems makes C++ plugins for Unreal Engine. Each one takes a job that usually means days of wiring and turns it into a few clicks. Every plugin comes with a demo you can play right away and docs that cover every setting.</p>
-      <div class="cta"><a class="btn main" href="#products">See the plugins</a><a class="btn" href="https://www.fab.com/sellers/Quick%20Systems">Our store on Fab</a></div>
+      <h1>Unreal Engine tools that make your development easier</h1>
+      <p>Quick Systems creates tools for Unreal Engine that are designed to work with any project. Each one takes a feature that normally takes days to build and turns it into something you can set up in a few clicks. Setup and integration are the easy part. From there, you shape it to fit your project.</p>
+      <p>Every product comes with a demo map and full documentation, so you have everything you need to get started.</p>
+      <div class="cta"><a class="btn main" href="#products">Products</a><a class="btn" href="https://www.fab.com/sellers/Quick%20Systems">Fab Store</a></div>
     </div>
-    <div class="logo" role="img" aria-label="Quick Systems logo"></div>
+    <div class="show" aria-roledescription="carousel" aria-label="Our products">
+      <div class="slides">
+        <a class="slide on" href="#quickmotion"><img src="https://media.fab.com/image_previews/gallery_images/7bd19db1-f49e-4853-92d2-5b101bba7d3b/b9970fea-1955-41af-a4e1-e8053467d6ac.jpg" alt="QuickMotion" onerror="this.remove()"><span>QuickMotion</span></a>
+        <a class="slide" href="#quickcards"><img src="https://media.fab.com/image_previews/gallery_images/1092c651-94de-4222-b964-4296096e4ab4/b7f71599-4afa-452b-9da6-65e2662cb29a.jpg" alt="QuickCards" onerror="this.remove()"><span>QuickCards</span></a>
+        <a class="slide" href="#quickbuilder"><img src="https://media.fab.com/image_previews/gallery_images/7d5f0440-b466-48f3-9cfd-f30bca5df38d/fcf31b73-87c9-49bf-97a4-307aff882ff9.jpg" alt="QuickBuilder" onerror="this.remove()"><span>QuickBuilder</span></a>
+        <a class="slide" href="#quicksynth"><img src="https://media.fab.com/image_previews/gallery_images/48e8d80b-919e-47b1-9b8f-2d732c217192/e9209683-fd7c-4aaa-a15c-23236042e540.jpg" alt="QuickSynth" onerror="this.remove()"><span>QuickSynth</span></a>
+      </div>
+      <div class="dots"><button aria-label="Show QuickMotion" aria-current="true"></button><button aria-label="Show QuickCards"></button><button aria-label="Show QuickBuilder"></button><button aria-label="Show QuickSynth"></button></div>
+    </div>
   </div>
 </section>
 
@@ -89,11 +122,11 @@ nav a:hover{color:var(--ink)}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
 </style>
 <section class="sec" id="products"><div class="wrap">
-  <h2>The plugins</h2>
-  <p class="lead">All of them are sold on Fab, so purchases, licences and updates stay in your Fab library. Where there's a free Lite version, projects you make with it open in the full plugin when you upgrade.</p>
+  <h2>Our Products</h2>
+  <p class="lead">All products are sold on Fab, so purchases, licences and updates stay in your Fab library. Projects you make with a Lite version carry straight over to the full version if you decide to upgrade.</p>
   <div class="grid">
 
-    <article class="card">
+    <article class="card" id="quickmotion">
       <div class="art"><svg viewBox="0 0 320 160" aria-hidden="true"><g stroke="#c58bff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M160 34v46M160 80l-22 34 6 34M160 80l24 30 22 26M160 46l-30 20-20 26M160 46l32 14 30-12"/></g><circle cx="160" cy="22" r="12" fill="#b026ff"/><g fill="#fff"><circle cx="160" cy="80" r="4"/><circle cx="138" cy="114" r="4"/><circle cx="184" cy="110" r="4"/><circle cx="130" cy="66" r="4"/><circle cx="192" cy="60" r="4"/><circle cx="110" cy="92" r="4"/><circle cx="222" cy="48" r="4"/></g><g stroke="#8f6bff" stroke-width="2.5" stroke-linecap="round"><path d="M222 48l12-10M222 48l14-2M222 48l13 6M222 48l9 11"/></g><text x="236" y="34" fill="#a6a3bd" font-size="12" font-family="Inter" text-anchor="middle">fingers</text></svg><img src="https://media.fab.com/image_previews/gallery_images/7bd19db1-f49e-4853-92d2-5b101bba7d3b/b9970fea-1955-41af-a4e1-e8053467d6ac.jpg" alt="QuickMotion on Fab" loading="lazy" onerror="this.remove()"></div>
       <div class="body">
         <div class="top"><h3>QuickMotion</h3><span class="tag">Free Lite version</span></div>
@@ -103,7 +136,7 @@ nav a:hover{color:var(--ink)}
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" id="quickcards">
       <div class="art"><svg viewBox="0 0 320 160" aria-hidden="true"><defs><linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b026ff"/><stop offset=".45" stop-color="#4fd1ff"/><stop offset=".7" stop-color="#ffd66b"/><stop offset="1" stop-color="#ff5fae"/></linearGradient></defs><g transform="rotate(-10 110 80)"><rect x="70" y="20" width="84" height="120" rx="8" fill="#1b1533" stroke="#6a4bb8" stroke-width="2"/><rect x="80" y="30" width="64" height="58" rx="4" fill="#2b2050"/></g><g transform="rotate(8 200 80)"><rect x="160" y="14" width="90" height="128" rx="9" fill="url(#holo)" opacity=".9"/><rect x="170" y="24" width="70" height="64" rx="5" fill="#120e24" opacity=".85"/><circle cx="205" cy="60" r="18" fill="#b026ff"/><rect x="170" y="96" width="70" height="8" rx="3" fill="#120e24" opacity=".7"/><rect x="170" y="110" width="48" height="8" rx="3" fill="#120e24" opacity=".5"/></g></svg><img src="https://media.fab.com/image_previews/gallery_images/1092c651-94de-4222-b964-4296096e4ab4/b7f71599-4afa-452b-9da6-65e2662cb29a.jpg" alt="QuickCards on Fab" loading="lazy" onerror="this.remove()"></div>
       <div class="body">
         <div class="top"><h3>QuickCards</h3></div>
@@ -113,7 +146,7 @@ nav a:hover{color:var(--ink)}
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" id="quickbuilder">
       <div class="art"><svg viewBox="0 0 320 160" aria-hidden="true"><g stroke="#3d2f70" stroke-width="1.5" fill="none"><path d="M40 100l120-60 120 60-120 60z"/><path d="M70 115l120-60M100 130l120-60M130 145l120-60M70 85l120 60M100 70l120 60M130 55l120 60"/></g><g><path d="M136 88l24-12 24 12v-26l-24-12-24 12z" fill="#6a2bff"/><path d="M136 62l24-12 24 12-24 12z" fill="#b026ff"/><path d="M160 74v26" stroke="#2a1660" stroke-width="2"/><path d="M196 112l18-9 18 9v-18l-18-9-18 9z" fill="#4b2aa8"/><path d="M196 94l18-9 18 9-18 9z" fill="#8f5bff"/><path d="M88 106l16-8 16 8v-30l-16-8-16 8z" fill="#5523c9"/><path d="M88 76l16-8 16 8-16 8z" fill="#c58bff"/></g><path d="M226 60l14 0M233 53v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><img src="https://media.fab.com/image_previews/gallery_images/7d5f0440-b466-48f3-9cfd-f30bca5df38d/fcf31b73-87c9-49bf-97a4-307aff882ff9.jpg" alt="QuickBuilder on Fab" loading="lazy" onerror="this.remove()"></div>
       <div class="body">
         <div class="top"><h3>QuickBuilder</h3><span class="tag">Free Lite version</span></div>
@@ -123,7 +156,7 @@ nav a:hover{color:var(--ink)}
       </div>
     </article>
 
-    <article class="card">
+    <article class="card" id="quicksynth">
       <div class="art"><svg viewBox="0 0 320 160" aria-hidden="true"><rect x="30" y="20" width="260" height="124" rx="8" fill="#0e0c1c" stroke="#3d2f70"/><path d="M30 120h260" stroke="#2a2148"/><path d="M92 118l22-58 22 58z" fill="#ff8a3d"/><rect x="88" y="52" width="52" height="70" fill="none" stroke="#b026ff" stroke-width="2.5" stroke-dasharray="6 4"/><text x="88" y="46" fill="#e3c8ff" font-size="12" font-family="Inter">cone</text><circle cx="212" cy="96" r="22" fill="#e04f5f"/><rect x="186" y="70" width="52" height="52" fill="none" stroke="#4fd1ff" stroke-width="2.5" stroke-dasharray="6 4"/><text x="186" y="64" fill="#bdeeff" font-size="12" font-family="Inter">apple</text></svg><img src="https://media.fab.com/image_previews/gallery_images/48e8d80b-919e-47b1-9b8f-2d732c217192/e9209683-fd7c-4aaa-a15c-23236042e540.jpg" alt="QuickSynth on Fab" loading="lazy" onerror="this.remove()"></div>
       <div class="body">
         <div class="top"><h3>QuickSynth</h3><span class="tag">Free Lite version</span></div>
@@ -145,30 +178,130 @@ nav a:hover{color:var(--ink)}
 .box p{margin:0;color:var(--dim)}
 .box .btn{align-self:flex-start}
 .mail{font-weight:600;color:var(--ink)}
-.follow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px;color:var(--dim)}
+.box h3{display:flex;align-items:center;gap:12px}
+.box h3 svg{width:30px;height:30px;fill:#b98bff;flex:none}
+.news{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);border-left:4px solid #8f2cf0;border-radius:18px;padding:28px}
+@media(max-width:820px){.news{grid-template-columns:1fr}}
+.news h3{font-size:28px}
+.news p{margin:8px 0 0;color:var(--dim)}
+.news form{margin:0}
+.formkit-fields{display:flex;gap:10px;flex-wrap:wrap}
+.formkit-input{flex:1 1 220px;min-height:46px;padding:0 14px;font:16px Inter,sans-serif;color:var(--ink);background:#07080f;border:1px solid #34304f;border-radius:8px}
+.formkit-input:focus{outline:2px solid #8f2cf0;outline-offset:1px}
+.formkit-submit{border:0;cursor:pointer}
+.news .fine{font-size:13px;margin-top:10px}
+.news .fine a{color:var(--dim)}
+.formkit-alert{list-style:none;margin:0 0 10px;padding:10px 14px;border-radius:8px}
+.formkit-alert:empty{display:none}
+.formkit-alert-error{background:#3a1420;color:#ffb3c1}
+.formkit-alert-success{background:#16301f;color:#a8f0c0;list-style:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.follow{margin-top:44px}
+.follow h3{font-size:26px;margin-bottom:16px}
+.follow div{display:flex;flex-wrap:wrap;gap:10px}
 </style>
+
+<style>
+.reviews{border-top:1px solid var(--line)}
+.reviews .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.reviews .wrap{grid-template-columns:1fr;gap:24px}}
+.review{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:30px}
+.stars{display:flex;gap:4px}
+.stars svg{width:26px;height:26px;fill:#f5cf4a}
+.review h3{font-size:28px;margin:14px 0 6px}
+.review blockquote{margin:0;font-size:21px;line-height:1.45;color:var(--ink)}
+.review figcaption{margin-top:16px;color:var(--dim);font-size:15px}
+.reviews p{color:var(--dim);margin:12px 0 22px}
+</style>
+<section class="sec reviews" id="reviews"><div class="wrap">
+  <figure class="review">
+    <div class="stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg><svg viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></div>
+    <h3>Amazing!</h3>
+    <blockquote>An absolute must-buy to start creating your own personal trading card game!</blockquote>
+    <figcaption>LordXeno93, QuickCards review on Fab</figcaption>
+  </figure>
+  <div>
+    <h2>What buyers say</h2>
+    <p>Reviews come straight from our Fab listings. Bought one of our products? A review on its Fab page helps other developers find it, and tells us what to build next.</p>
+    <a class="btn" href="https://www.fab.com/listings/ca25251f-7bb8-4562-9714-e28e6a472b91">Read it on Fab</a>
+  </div>
+</div></section>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+@media(max-width:820px){.about .wrap{grid-template-columns:1fr;gap:28px}}
+.about p{color:var(--dim);margin:16px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat b{display:block;font:700 46px/1 Rajdhani,Inter,sans-serif;color:#c79bff}
+.stat span{display:block;margin-top:8px;color:var(--ink)}
+.how{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+@media(max-width:820px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.how{grid-template-columns:1fr}}
+.how li{border-top:2px solid #8f2cf0;padding-top:12px}
+.how b{display:block;font:700 20px Rajdhani,Inter,sans-serif}
+.how span{color:var(--dim);font-size:15px}
+</style>
+<section class="sec about" id="about"><div class="wrap">
+  <div>
+    <h2>About Quick Systems</h2>
+    <p>Quick Systems builds tools for Unreal Engine developers. Behind them is more than seven years of hands-on Unreal Engine work and over five years of AI and machine learning research and production.</p>
+    <p>That mix shapes what we make. QuickSynth comes straight out of the machine learning side: training data is the slow, expensive part of computer vision, and Unreal can make it in minutes. The rest of the lineup comes from the Unreal side: the setup jobs that cost every project days before the real work starts.</p>
+    <p>We've also been playing games for over 20 years. Most of what we build is a system we've enjoyed as players first, so we know how it should feel and what developers keep asking for.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>20+</b><span>years playing games</span></div>
+    <div class="stat"><b>7+</b><span>years in Unreal Engine</span></div>
+    <div class="stat"><b>5+</b><span>years in AI and machine learning</span></div>
+    <div class="stat"><b>4</b><span>products on Fab, 3 with a free Lite version</span></div>
+  </div>
+  <ul class="how">
+    <li><b>Native C++</b><span>Fast at runtime, with Blueprint nodes and events wherever you'd want to hook in.</span></li>
+    <li><b>Tested before release</b><span>Automated tests run on every plugin before each update goes out.</span></li>
+    <li><b>Documented in full</b><span>A docs site for every product, from the quick start to every setting.</span></li>
+    <li><b>Your project stays yours</b><span>Plain assets and Blueprints you can open, change and ship.</span></li>
+  </ul>
+</div></section>
+
 <section class="sec community" id="community"><div class="wrap">
-  <h2>Get help and follow along</h2>
-  <p class="lead">Ask anything about the plugins, show what you've built with them, and follow what's being worked on.</p>
+  <h2>Get Help and Join the Community!</h2>
+  <p class="lead">Ask anything about our products, show what you've built with them, and follow what's being worked on.</p>
   <div class="split">
     <div class="box">
-      <h3>Join the Quick Systems Discord</h3>
-      <p>A help forum for each plugin, release announcements, and a recap of development every couple of weeks, so you can see fixes and new features before they ship.</p>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>Join the Quick Systems Discord</h3>
+      <p>Get help from the Quick Systems team and join the community. Discuss your projects, suggest new features and stay up to date with everything Quick Systems.</p>
       <a class="btn main" href="https://discord.gg/zav92JFRU">Join the Discord</a>
     </div>
     <div class="box">
-      <h3>Email support</h3>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.6 7 12 11.2 18.4 7H5.6Z"/></svg>Email Support</h3>
       <p>Prefer email, or need to share a project privately? Write to us and include your Unreal version and the plugin's version.</p>
       <p class="mail">quicksystemssupport@gmail.com</p>
-      <a class="btn" href="mailto:quicksystemssupport@gmail.com">Email us</a>
+      <a class="btn main" href="mailto:quicksystemssupport@gmail.com">Email us</a>
     </div>
   </div>
+  <div class="news">
+    <div>
+      <h3>Hear about new releases</h3>
+      <p>New plugins, updates and Fab sale alerts from Quick Systems. At most one email a month.</p>
+    </div>
+    <form action="https://app.kit.com/forms/10356892/subscriptions" class="seva-form formkit-form" method="post" data-sv-form="10356892" data-uid="fac90fbc1a" data-format="inline" data-version="5" data-options='{"settings":{"after_subscribe":{"action":"message","success_message":"Thanks! Check your inbox to confirm.","redirect_url":""},"powered_by":{"show":true},"recaptcha":{"enabled":false},"return_visitor":{"action":"show","custom_content":""}},"version":"5"}'>
+      <ul class="formkit-alert formkit-alert-error" data-element="errors" data-group="alert"></ul>
+      <div data-element="fields" class="seva-fields formkit-fields">
+        <label class="sr" for="news-email">Email address</label>
+        <input id="news-email" class="formkit-input" name="email_address" placeholder="Your email address" required type="email" autocomplete="email">
+        <button data-element="submit" class="formkit-submit btn main" type="submit"><span>Subscribe</span></button>
+      </div>
+      <p class="fine">We respect your privacy. Unsubscribe at any time. <a href="https://kit.com/features/forms" rel="nofollow noopener">Built with Kit</a></p>
+    </form>
+  </div>
   <div class="follow">
-    <span>Watch and follow:</span>
-    <a class="btn" href="https://www.youtube.com/channel/UCt3DPDJEJXhfhItSif2nTbA">YouTube</a>
-    <a class="btn" href="https://www.tiktok.com/@quicksystems">TikTok</a>
-    <a class="btn" href="https://www.reddit.com/user/QuickSystems/">Reddit</a>
-    <a class="btn" href="https://www.fab.com/sellers/Quick%20Systems">Fab store</a>
+    <h3>Our Socials</h3>
+    <div>
+      <a class="btn" href="https://www.youtube.com/channel/UCt3DPDJEJXhfhItSif2nTbA"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>YouTube</a>
+      <a class="btn" href="https://www.tiktok.com/@quicksystems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</a>
+      <a class="btn" href="https://www.reddit.com/user/QuickSystems/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12c0 3.314 1.343 6.314 3.515 8.485l-2.286 2.286C.775 23.225 1.097 24 1.738 24H12c6.627 0 12-5.373 12-12S18.627 0 12 0Zm4.388 3.199c1.104 0 1.999.895 1.999 1.999 0 1.105-.895 2-1.999 2-.946 0-1.739-.657-1.947-1.539v.002c-1.147.162-2.032 1.15-2.032 2.341v.007c1.776.067 3.4.567 4.686 1.363.473-.363 1.064-.58 1.707-.58 1.547 0 2.802 1.254 2.802 2.802 0 1.117-.655 2.081-1.601 2.531-.088 3.256-3.637 5.876-7.997 5.876-4.361 0-7.905-2.617-7.998-5.87-.954-.447-1.614-1.415-1.614-2.538 0-1.548 1.255-2.802 2.803-2.802.645 0 1.239.218 1.712.585 1.275-.79 2.881-1.291 4.64-1.365v-.01c0-1.663 1.263-3.034 2.88-3.207.188-.911.993-1.595 1.959-1.595Zm-8.085 8.376c-.784 0-1.459.78-1.506 1.797-.047 1.016.64 1.429 1.426 1.429.786 0 1.371-.369 1.418-1.385.047-1.017-.553-1.841-1.338-1.841Zm7.406 0c-.786 0-1.385.824-1.338 1.841.047 1.017.634 1.385 1.418 1.385.785 0 1.473-.413 1.426-1.429-.046-1.017-.721-1.797-1.506-1.797Zm-3.703 4.013c-.974 0-1.907.048-2.77.135-.147.015-.241.168-.183.305.483 1.154 1.622 1.964 2.953 1.964 1.33 0 2.47-.81 2.953-1.964.057-.137-.037-.29-.184-.305-.863-.087-1.795-.135-2.769-.135Z"/></svg>Reddit</a>
+      <a class="btn" href="https://www.fab.com/sellers/Quick%20Systems"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7V6a5 5 0 0 1 10 0v1h3.2l1 15H2.8l1-15H7Zm2 0h6V6a3 3 0 0 0-6 0v1Zm-3.3 2-.7 11h14l-.7-11H17v2h-2V9H9v2H7V9H5.7Z"/></svg>Fab Store</a>
+    </div>
   </div>
 </div></section>
 
@@ -182,6 +315,32 @@ footer a{color:var(--dim)}
   <span><a href="https://www.fab.com/sellers/Quick%20Systems">Fab store</a> · <a href="https://discord.gg/zav92JFRU">Discord</a> · <a href="https://www.youtube.com/channel/UCt3DPDJEJXhfhItSif2nTbA">YouTube</a> · <a href="https://www.tiktok.com/@quicksystems">TikTok</a> · <a href="https://www.reddit.com/user/QuickSystems/">Reddit</a> · <a href="mailto:quicksystemssupport@gmail.com">Support</a></span>
   <span>Unreal Engine is a trademark of Epic Games. Quick Systems is not affiliated with Epic Games.</span>
 </div></footer>
+
+<script>
+{
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = [...document.querySelectorAll('.dots button')];
+  let i = 0, timer = null;
+  const show = n => {
+    i = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => s.classList.toggle('on', k === i));
+    dots.forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  };
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => { if (!still) { clearInterval(timer); timer = setInterval(() => show(i + 1), 4500); } };
+  const stop = () => clearInterval(timer);
+  dots.forEach((d, k) => d.addEventListener('click', () => { show(k); start(); }));
+  const box = document.querySelector('.show');
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', start);
+  box.addEventListener('focusin', stop);
+  box.addEventListener('focusout', start);
+  start();
+}
+</script>
+<script src="https://f.convertkit.com/ckjs/ck.5.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4c53cf9d0faf4d10a6644b5b44c76b40"}'></script><!-- End Cloudflare Web Analytics -->
+
 
 </body>
 </html>
